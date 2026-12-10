@@ -1,12 +1,36 @@
 //import 'package:material_ui/material_ui.dart';
 import 'package:flutter/material.dart';
+import 'package:quiz_app/questions_screen.dart';
+import 'package:quiz_app/start_screen.dart';
 
 
-class Quiz extends StatelessWidget{
+class Quiz extends StatefulWidget{
   Quiz({super.key});
 
   @override
+  State<StatefulWidget> createState(){
+    return _QuizState();
+  }
+
+}
+
+class _QuizState extends State<Quiz>{
+  var activeScreen = 'start-screen';
+
+  void switchScreen(){
+    setState((){ 
+      activeScreen = 'questions-screen';
+    });
+  }
+
+  @override
   Widget build(BuildContext context){
+    Widget currentScreen = StartScreen(switchScreen);
+
+    if (activeScreen == 'questions-screen'){
+      currentScreen = QuestionsScreen();
+    }
+
     return MaterialApp(
       home: Scaffold(
         body: Container(
@@ -17,35 +41,8 @@ class Quiz extends StatelessWidget{
             end: Alignment.bottomCenter,
             )
           ),
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,              
-              children: [
-                //Starting page image 
-                Image.asset( 
-                'assets/quiz-logo.png',
-                width:300,
-                ),
-                const SizedBox(height: 30),
-                const Text(
-                  "Flutter Quiz App",
-                  style: TextStyle(color: Colors.white)
-                  ),
-                const SizedBox(height: 20),
-                OutlinedButton.icon(
-                onPressed: () {},
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  side: const BorderSide(width:2, color: Colors.white),
-                ),
-                icon: const Icon(Icons.arrow_right_alt),
-                label: const Text ("Start Quiz",),
-                iconAlignment: IconAlignment.end,
-                ),          
-              ],
-            ),
-          ),
-        )
+          child: currentScreen,
+        ),
       ),
     );
   }
